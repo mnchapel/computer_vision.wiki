@@ -3,4 +3,4 @@
   - Frame Differencing
   - Mean Filter
   - Median Filter
-  - PCA
+  - [PCA](https://github.com/mnchapel/computer_vision/wiki/Principal-Component-Analysis-(PCA))
