@@ -8,7 +8,7 @@ The probability of the pixel <a href="http://www.codecogs.com/eqnedit.php?latex=
 * <a href="http://www.codecogs.com/eqnedit.php?latex=K" target="_blank"><img src="http://latex.codecogs.com/gif.latex?K" title="K" /></a> is the kernel function
 * <a href="http://www.codecogs.com/eqnedit.php?latex=N" target="_blank"><img src="http://latex.codecogs.com/gif.latex?N" title="N" /></a> the number of sample.
 
-The authors choose <a href="http://www.codecogs.com/eqnedit.php?latex=K" target="_blank"><img src="http://latex.codecogs.com/gif.latex?K" title="K" /></a> to be the normal function. Hence:
+The authors choose <a href="http://www.codecogs.com/eqnedit.php?latex=K" target="_blank"><img src="http://latex.codecogs.com/gif.latex?K" title="K" /></a> to be the normal function <a href="http://www.codecogs.com/eqnedit.php?latex=\mathcal{N}(0,\Sigma)" target="_blank"><img src="http://latex.codecogs.com/gif.latex?\mathcal{N}(0,\Sigma)" title="\mathcal{N}(0,\Sigma)" /></a>. Hence:
 
 <p align="center"><a href="http://www.codecogs.com/eqnedit.php?latex=P(x_t)&space;=&space;\frac{1}{N}&space;\sum^N_{i=1}&space;\frac{1}{(2\pi)^{d/2}&space;|\Sigma|^{1/2}}&space;e^{-\frac{1}{2}&space;(x_t-x_i)^\top&space;\Sigma^{-1}&space;(x_t-x_i)}" target="_blank"><img src="http://latex.codecogs.com/gif.latex?P(x_t)&space;=&space;\frac{1}{N}&space;\sum^N_{i=1}&space;\frac{1}{(2\pi)^{d/2}&space;|\Sigma|^{1/2}}&space;e^{-\frac{1}{2}&space;(x_t-x_i)^\top&space;\Sigma^{-1}&space;(x_t-x_i)}" title="P(x_t) = \frac{1}{N} \sum^N_{i=1} \frac{1}{(2\pi)^{d/2} |\Sigma|^{1/2}} e^{-\frac{1}{2} (x_t-x_i)^\top \Sigma^{-1} (x_t-x_i)}" /></a></p>
 
@@ -34,15 +34,13 @@ Estimation of the bandwidth <a href="http://www.codecogs.com/eqnedit.php?latex=\
 
 * <a href="http://www.codecogs.com/eqnedit.php?latex=k" target="_blank"><img src="http://latex.codecogs.com/gif.latex?k" title="k" /></a> is a constant scale, which depends on the distribution.
 
-<a href="http://www.codecogs.com/eqnedit.php?latex=\text{MAD}&space;=&space;median(|x_i&space;-&space;x_{i&plus;1}|)" target="_blank"><img src="http://latex.codecogs.com/gif.latex?\text{MAD}&space;=&space;median(|x_i&space;-&space;x_{i&plus;1}|)" title="\text{MAD} = median(|x_i - x_{i+1}|)" /></a>
-
 For a normally distributed data k is taken to be:
 
 <p align="center"><a href="http://www.codecogs.com/eqnedit.php?latex=k&space;=&space;1/(\Phi^{-1}(3/4))" target="_blank"><img src="http://latex.codecogs.com/gif.latex?k&space;=&space;1/(\Phi^{-1}(3/4))" title="k = 1/(\Phi^{-1}(3/4))" /></a></p>
 
 <p align="center"><a href="http://www.codecogs.com/eqnedit.php?latex=\Phi^{-1}(3/4)&space;\approx&space;0.67449" target="_blank"><img src="http://latex.codecogs.com/gif.latex?\Phi^{-1}(3/4)&space;\approx&space;0.67449" title="\Phi^{-1}(3/4) \approx 0.67449" /></a></p>
 
-Here, the authors assume that it is a local-in-time distribution <a href="http://www.codecogs.com/eqnedit.php?latex=N(0,2\sigma^2)" target="_blank"><img src="http://latex.codecogs.com/gif.latex?N(0,2\sigma^2)" title="N(0,2\sigma^2)" /></a>:
+Here, the authors assume that it is a local-in-time distribution is a normal distribution <a href="http://www.codecogs.com/eqnedit.php?latex=N(\mu,\sigma^2)" target="_blank"><img src="http://latex.codecogs.com/gif.latex?N(\mu,\sigma^2)" title="N(\mu,\sigma^2)" /></a>. The deviation <a href="http://www.codecogs.com/eqnedit.php?latex=|x_i&space;-&space;x_{i&plus;1}|" target="_blank"><img src="http://latex.codecogs.com/gif.latex?|x_i&space;-&space;x_{i&plus;1}|" title="|x_i - x_{i+1}|" /></a> is then a normal distribution  <a href="http://www.codecogs.com/eqnedit.php?latex=N(0,2\sigma^2)" target="_blank"><img src="http://latex.codecogs.com/gif.latex?N(0,2\sigma^2)" title="N(0,2\sigma^2)" /></a> (cf. [2]):
 
 <p align="center"><a href="http://www.codecogs.com/eqnedit.php?latex=2\sigma^2_j&space;=&space;(k&space;.&space;\text{MAD}_j)^2" target="_blank"><img src="http://latex.codecogs.com/gif.latex?2\sigma^2_j&space;=&space;(k&space;.&space;\text{MAD}_j)^2" title="2\sigma^2_j = (k . \text{MAD}_j)^2" /></a></p>
 
@@ -50,5 +48,10 @@ Here, the authors assume that it is a local-in-time distribution <a href="http:/
 
 <p align="center"><a href="http://www.codecogs.com/eqnedit.php?latex=\sigma_j&space;=&space;\frac{\text{MAD}_j}{0.68&space;\sqrt2}" target="_blank"><img src="http://latex.codecogs.com/gif.latex?\sigma_j&space;=&space;\frac{\text{MAD}_j}{0.68&space;\sqrt2}" title="\sigma_j = \frac{\text{MAD}_j}{0.68 \sqrt2}" /></a></p>
 
+Since the median of the normal distribution is 0, MAD can be reduced to:
+
+<p align="center"><a href="http://www.codecogs.com/eqnedit.php?latex=\text{MAD}&space;=&space;median(|x_i&space;-&space;x_{i&plus;1}|)" target="_blank"><img src="http://latex.codecogs.com/gif.latex?\text{MAD}&space;=&space;median(|x_i&space;-&space;x_{i&plus;1}|)" title="\text{MAD} = median(|x_i - x_{i+1}|)" /></a></p>
+
 Sources:
-* https://en.wikipedia.org/wiki/Median_absolute_deviation
+* [1] https://en.wikipedia.org/wiki/Median_absolute_deviation
+* [2] http://mathworld.wolfram.com/NormalDifferenceDistribution.html
